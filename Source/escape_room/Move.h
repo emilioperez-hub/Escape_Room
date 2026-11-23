@@ -40,6 +40,13 @@ public:
 	//Inicio
 	FVector StartLocation;
 
+	void SetShouldMove(bool moveValue);
+	
+	bool GetShouldMove() const;
+
+	UPROPERTY(EditAnywhere);
+	bool shouldMove = false;
+
 	float speed;
 
 	float moveTime = 4.0f;

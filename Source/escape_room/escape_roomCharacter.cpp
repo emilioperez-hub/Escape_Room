@@ -10,6 +10,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "escape_room.h"
 
+
 Aescape_roomCharacter::Aescape_roomCharacter()
 {
 	// Set size for collision capsule
@@ -30,7 +31,7 @@ Aescape_roomCharacter::Aescape_roomCharacter()
 	FirstPersonCameraComponent->bUsePawnControlRotation = true;
 	FirstPersonCameraComponent->bEnableFirstPersonFieldOfView = true;
 	FirstPersonCameraComponent->bEnableFirstPersonScale = true;
-	FirstPersonCameraComponent->FirstPersonFieldOfView = 70.0f;
+	FirstPersonCameraComponent->FirstPersonFieldOfView = 360.0f;
 	FirstPersonCameraComponent->FirstPersonScale = 0.6f;
 
 	// configure the character comps
@@ -59,6 +60,8 @@ void Aescape_roomCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInp
 		// Looking/Aiming
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &Aescape_roomCharacter::LookInput);
 		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &Aescape_roomCharacter::LookInput);
+
+		EnhancedInputComponent->BindAction(Interact, ETriggerEvent::Triggered, this, &Aescape_roomCharacter::DoInteract);
 	}
 	else
 	{
@@ -112,9 +115,14 @@ void Aescape_roomCharacter::DoJumpStart()
 	// pass Jump to the character
 	Jump();
 }
-
 void Aescape_roomCharacter::DoJumpEnd()
 {
-	// pass StopJumping to the character
+	// pass Jump to the character
 	StopJumping();
+}
+
+void Aescape_roomCharacter::DoInteract()
+{
+	UE_LOG(LogTemp, Display, TEXT("U interact"))
+		GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, TEXT("Interact"));
 }

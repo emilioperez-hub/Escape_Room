@@ -48,6 +48,13 @@ protected:
 	/** Mouse Look Input Action */
 	UPROPERTY(EditAnywhere, Category ="Input")
 	class UInputAction* MouseLookAction;
+	UPROPERTY(EditAnywhere, Category = "Input")
+	class UInputAction* GamepadLookAction;
+
+	UPROPERTY(EditAnywhere, Category = "Input")
+	class UInputAction* Interact;
+
+
 	
 public:
 	Aescape_roomCharacter();
@@ -71,10 +78,12 @@ protected:
 	/** Handles jump start inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoJumpStart();
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoJumpEnd();
 
 	/** Handles jump end inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
-	virtual void DoJumpEnd();
+	virtual void DoInteract();
 
 protected:
 
