@@ -15,7 +15,7 @@ Aescape_roomCharacter::Aescape_roomCharacter()
 {
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(55.f, 96.0f);
-	
+
 	// Create the first person mesh that will be viewed only by this character's owner
 	FirstPersonMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("First Person Mesh"));
 
@@ -46,7 +46,7 @@ Aescape_roomCharacter::Aescape_roomCharacter()
 }
 
 void Aescape_roomCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
-{	
+{
 	// Set up action bindings
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
 	{
@@ -123,6 +123,37 @@ void Aescape_roomCharacter::DoJumpEnd()
 
 void Aescape_roomCharacter::DoInteract()
 {
+	FVector start = FirstPersonCameraComponent->GetComponentLocation();
+	FVector end = start + (FirstPersonCameraComponent->GetForwardVector() * 300);
+
+	DrawDebugLine(GetWorld(), start, end, FColor::Red, false, 5);
+	//DrawDebugLine(GetWorld(), start, end, FColor::Red, false. 5)
+
+	FCollisionShape interactSphere = FCollisionShape::MakeSphere(25);
+	//FCollisionShape interactSphere = FCollisionShape::MakeSphere(25);
+
+	DrawDebugSphere(GetWorld(), end, 25, 10, FColor::Blue, false, 5);
+	//DrawDebugSphere(GetWorld(), end, 25, 10, FColor::Blue, false, 5);
+
 	UE_LOG(LogTemp, Display, TEXT("U interact"))
 		GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, TEXT("Interact"));
+
+	FHitResult hit;
+	bool hasHit = GetWorld()->SweepSingleByChannel(hit, start, end, FQuat::Identity, ECC_GameTraceChannel2, interactSphere);
+
+		if (hasHit)
+		{
+			AActor* hitActor = hit.GetActor();
+			if (hitActor->ActorHasTag("CollectibleItem"))
+			{
+				ACollectableItem* currentItem = Cast<ACollectableItem>(hitActor);
+				if (currentItem)
+				{
+					GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, FString::Printf(TEXT("Get Item %s"), *currentItem->itemName));
+					Inventory.Add(currentItem->itemName);
+					currentItem->Destroy();
+				}
+			}
+
+		}
 }
