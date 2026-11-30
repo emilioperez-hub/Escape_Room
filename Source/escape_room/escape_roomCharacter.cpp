@@ -154,6 +154,30 @@ void Aescape_roomCharacter::DoInteract()
 					currentItem->Destroy();
 				}
 			}
-
+			else if (hitActor->ActorHasTag("lock"))
+			{
+				ALock* lockItem = Cast<ALock>(hitActor);
+				if (lockItem)
+				{
+					if (!lockItem->GetIsKeyPlaced())
+					{
+						int32 itemRemove = Inventory.RemoveSingle(lockItem->keyItemName);
+						if (itemRemove)
+						{
+							lockItem->SetIsKeyPlace(true);
+							GEngine->AddOnScreenDebugMessage(1, 5, FColor::Green, TEXT("Item used"));
+						}
+						else
+						{
+							GEngine->AddOnScreenDebugMessage(1, 5, FColor::Red, TEXT("Item not found"));
+						}
+					}
+					else
+					{
+						Inventory.Add(lockItem->keyItemName);
+						lockItem->SetIsKeyPlace(false);
+					}
+				}
+			}
 		}
 }

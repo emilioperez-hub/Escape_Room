@@ -17,7 +17,7 @@ ALock::ALock()
 	triggerComp = CreateDefaultSubobject<UTriggerComponent>(TEXT("Trigger Comp"));
 	triggerComp ->SetupAttachment(rootComp);
 
-	keyItemMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Trigger Comp"));
+	keyItemMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Mesh Comp"));
 	keyItemMesh -> SetupAttachment(rootComp);
 }
 
@@ -44,7 +44,7 @@ void ALock::SetIsKeyPlace(bool value)
 	keyItemMesh->SetVisibility(isKeyPlaced);
 }
 
-bool ALock::GetIsKeyPlace() const
+bool ALock::GetIsKeyPlaced() const
 {
 	return false;
 }
